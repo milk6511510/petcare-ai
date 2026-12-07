@@ -5,8 +5,17 @@ export type BaseAssetId =
   | 'shiba-black'
   | 'shiba-white'
   | 'border-collie'
+  | 'border-collie-blue-merle'
+  | 'border-collie-liver-white'
+  | 'border-collie-tricolor'
+  | 'border-collie-red-merle'
+  | 'border-collie-gold'
   | 'husky'
+  | 'samoyed'
   | 'corgi'
+  | 'dachshund'
+  | 'pomeranian'
+  | 'schnauzer'
   | 'frenchie'
   | 'poodle'
   | 'poodle-white'
@@ -18,10 +27,14 @@ export type BaseAssetId =
   | 'cat-tabby'
   | 'cat-calico'
   | 'cat-ragdoll'
+  | 'cat-siamese'
+  | 'cat-white'
+  | 'cat-scottish-fold'
   | 'cat-black'
   | 'other-bunny'
   | 'other-hamster'
-  | 'other-bird';
+  | 'other-bird'
+  | 'cockatiel';
 
 export interface BreedOption {
   id: string;
@@ -46,16 +59,66 @@ export interface CoatColorPreset {
 }
 
 export const DOG_BREEDS: BreedOption[] = [
-  // 牧羊與工作犬（包含邊境牧羊犬）
+  // 牧羊與工作犬（包含邊境牧羊犬多款真實毛色）
   {
     id: 'border-collie',
-    label: '邊境牧羊犬（邊牧）',
+    label: '邊境牧羊犬（經典黑白）',
     group: '牧羊與中大型犬',
     baseAsset: 'border-collie',
     defaultPrimary: '#262A32',
     defaultSecondary: '#F8F7F4',
     defaultPattern: 'bicolor',
-    keywords: ['邊牧', '邊境牧羊犬', 'border collie', 'collie']
+    keywords: ['邊牧', '邊境牧羊犬', '黑白邊牧', 'border collie', 'collie']
+  },
+  {
+    id: 'border-collie-red-merle',
+    label: '邊境牧羊犬（紅隕石 Red Merle）',
+    group: '牧羊與中大型犬',
+    baseAsset: 'border-collie-red-merle',
+    defaultPrimary: '#A56343',
+    defaultSecondary: '#F8F4EE',
+    defaultPattern: 'bicolor',
+    keywords: ['紅隕石', '隕石邊牧', 'red merle', 'merle']
+  },
+  {
+    id: 'border-collie-blue-merle',
+    label: '邊境牧羊犬（藍隕石 Blue Merle）',
+    group: '牧羊與中大型犬',
+    baseAsset: 'border-collie-blue-merle',
+    defaultPrimary: '#858D96',
+    defaultSecondary: '#F8F7F4',
+    defaultPattern: 'bicolor',
+    keywords: ['藍隕石', '藍隕石邊牧', 'blue merle border collie']
+  },
+  {
+    id: 'border-collie-liver-white',
+    label: '邊境牧羊犬（肝色白 Liver & White）',
+    group: '牧羊與中大型犬',
+    baseAsset: 'border-collie-liver-white',
+    defaultPrimary: '#764B38',
+    defaultSecondary: '#F8F7F4',
+    defaultPattern: 'bicolor',
+    keywords: ['肝色白邊牧', '巧克力邊牧', 'liver white border collie']
+  },
+  {
+    id: 'border-collie-tricolor',
+    label: '邊境牧羊犬（三色黑白焦糖）',
+    group: '牧羊與中大型犬',
+    baseAsset: 'border-collie-tricolor',
+    defaultPrimary: '#24262C',
+    defaultSecondary: '#F8F7F4',
+    defaultPattern: 'bicolor',
+    keywords: ['三色邊牧', '黑白焦糖邊牧', 'tricolor border collie']
+  },
+  {
+    id: 'border-collie-gold',
+    label: '邊境牧羊犬（金黃白 / 奶油邊牧）',
+    group: '牧羊與中大型犬',
+    baseAsset: 'border-collie-gold',
+    defaultPrimary: '#E3A956',
+    defaultSecondary: '#FAF6F0',
+    defaultPattern: 'bicolor',
+    keywords: ['金邊', '金黃邊牧', '奶油邊牧', 'gold border collie', 'ee red']
   },
   {
     id: 'corgi',
@@ -131,7 +194,7 @@ export const DOG_BREEDS: BreedOption[] = [
     id: 'samoyed',
     label: '薩摩耶犬',
     group: '牧羊與中大型犬',
-    baseAsset: 'shiba-white',
+    baseAsset: 'samoyed',
     defaultPrimary: '#F5F4F0',
     defaultSecondary: '#FFFFFF',
     defaultPattern: 'solid',
@@ -282,7 +345,7 @@ export const DOG_BREEDS: BreedOption[] = [
     id: 'pomeranian',
     label: '博美犬',
     group: '小型與伴侶犬',
-    baseAsset: 'shiba',
+    baseAsset: 'pomeranian',
     defaultPrimary: '#E8A45C',
     defaultSecondary: '#FAEAD4',
     defaultPattern: 'bicolor',
@@ -312,7 +375,7 @@ export const DOG_BREEDS: BreedOption[] = [
     id: 'dachshund',
     label: '臘腸犬（迷你 / 長毛）',
     group: '小型與伴侶犬',
-    baseAsset: 'dog-golden',
+    baseAsset: 'dachshund',
     defaultPrimary: '#8C4E2B',
     defaultSecondary: '#D8965A',
     defaultPattern: 'bicolor',
@@ -332,7 +395,7 @@ export const DOG_BREEDS: BreedOption[] = [
     id: 'schnauzer',
     label: '雪納瑞（迷你 / 標準）',
     group: '小型與伴侶犬',
-    baseAsset: 'poodle',
+    baseAsset: 'schnauzer',
     defaultPrimary: '#6F7780',
     defaultSecondary: '#E7EAED',
     defaultPattern: 'bicolor',
@@ -486,7 +549,7 @@ export const CAT_BREEDS: BreedOption[] = [
     id: 'scottish-fold',
     label: '蘇格蘭折耳貓',
     group: '人氣短毛貓',
-    baseAsset: 'cat-bsh',
+    baseAsset: 'cat-scottish-fold',
     defaultPrimary: '#EADBC8',
     defaultSecondary: '#FFF5EB',
     defaultPattern: 'solid',
@@ -506,7 +569,7 @@ export const CAT_BREEDS: BreedOption[] = [
     id: 'siamese',
     label: '暹羅貓（重點色）',
     group: '人氣短毛貓',
-    baseAsset: 'cat-ragdoll',
+    baseAsset: 'cat-siamese',
     defaultPrimary: '#F6F0E6',
     defaultSecondary: '#665246',
     defaultPattern: 'pointed',
@@ -738,7 +801,7 @@ export const CAT_BREEDS: BreedOption[] = [
     id: 'mix-cat-white',
     label: '米克斯白貓',
     group: '台灣米克斯貓',
-    baseAsset: 'cat-bsh',
+    baseAsset: 'cat-white',
     defaultPrimary: '#F7F6F3',
     defaultSecondary: '#FFE4E7',
     defaultPattern: 'solid',
@@ -816,6 +879,16 @@ export const OTHER_BREEDS: BreedOption[] = [
     defaultSecondary: '#FFF8E0',
     defaultPattern: 'bicolor',
     keywords: ['鸚鵡', '鳥', 'parrot']
+  },
+  {
+    id: 'cockatiel',
+    label: '玄鳳鸚鵡（灰黃橘頰）',
+    group: '小動物與特殊寵物',
+    baseAsset: 'cockatiel',
+    defaultPrimary: '#AEB2B7',
+    defaultSecondary: '#F9E158',
+    defaultPattern: 'bicolor',
+    keywords: ['玄鳳', '玄鳳鸚鵡', 'cockatiel']
   }
 ];
 
@@ -977,14 +1050,32 @@ export function getBaseAssetPath(baseAsset: BaseAssetId): string {
       return '/assets/pets/dog-shiba-white.webp';
     case 'border-collie':
       return '/assets/pets/dog-border-collie.webp';
+    case 'border-collie-blue-merle':
+      return '/assets/pets/dog-border-collie-blue-merle.webp';
+    case 'border-collie-liver-white':
+      return '/assets/pets/dog-border-collie-liver-white.webp';
+    case 'border-collie-tricolor':
+      return '/assets/pets/dog-border-collie-tricolor.webp';
+    case 'border-collie-red-merle':
+      return '/assets/pets/dog-border-collie-red-merle.webp';
+    case 'border-collie-gold':
+      return '/assets/pets/dog-border-collie-gold.webp';
     case 'husky':
       return '/assets/pets/dog-husky.webp';
+    case 'samoyed':
+      return '/assets/pets/dog-samoyed.webp';
     case 'corgi':
       return '/assets/pets/dog-corgi.webp';
+    case 'dachshund':
+      return '/assets/pets/dog-dachshund-black-tan.webp';
+    case 'pomeranian':
+      return '/assets/pets/dog-pomeranian-orange-sable.webp';
+    case 'schnauzer':
+      return '/assets/pets/dog-schnauzer-salt-pepper.webp';
     case 'frenchie':
-      return '/assets/pets/dog-frenchie.webp';
+      return '/assets/pets/dog-frenchie-fawn.webp';
     case 'poodle':
-      return '/assets/pets/dog-poodle.webp';
+      return '/assets/pets/dog-poodle-red.webp';
     case 'poodle-white':
       return '/assets/pets/dog-poodle-white.webp';
     case 'dog-golden':
@@ -994,25 +1085,34 @@ export function getBaseAssetPath(baseAsset: BaseAssetId): string {
     case 'cat-bsh':
       return '/assets/pets/cat-bsh.webp';
     case 'cat-bsh-blue':
-      return '/assets/pets/cat-bsh-blue.webp';
+      return '/assets/pets/cat-bsh-blue-true.webp';
     case 'cat-tuxedo':
-      return '/assets/pets/cat-tuxedo.webp';
+      return '/assets/pets/cat-tuxedo-clean.webp';
     case 'cat-tabby':
-      return '/assets/pets/cat-tabby.webp';
+      return '/assets/pets/cat-tabby-silver.webp';
     case 'cat-calico':
-      return '/assets/pets/cat-calico.webp';
+      return '/assets/pets/cat-calico-clean.webp';
     case 'cat-ragdoll':
-      return '/assets/pets/cat-ragdoll.webp';
+      return '/assets/pets/cat-ragdoll-sealpoint.webp';
+    case 'cat-siamese':
+      return '/assets/pets/cat-siamese-seal-point.webp';
+    case 'cat-white':
+      return '/assets/pets/cat-white-pure.webp';
+    case 'cat-scottish-fold':
+      return '/assets/pets/cat-scottish-fold-blue.webp';
     case 'cat-black':
-      return '/assets/pets/cat-black.webp';
+      return '/assets/pets/cat-black-solid.webp';
     case 'other-bunny':
-      return '/assets/pets/other-bunny.webp';
+      return '/assets/pets/other-bunny-lop.webp';
     case 'other-hamster':
       return '/assets/pets/other-hamster.webp';
     case 'other-bird':
       return '/assets/pets/other-bird.webp';
+    case 'cockatiel':
+      return '/assets/pets/other-cockatiel.webp';
     case 'shiba':
     default:
       return '/assets/pets/shiba-bobo.webp';
   }
 }
+

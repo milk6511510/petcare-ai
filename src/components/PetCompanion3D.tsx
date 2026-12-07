@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Sparkles } from 'lucide-react';
-import { renderRecoloredFigurine, resolvePetVisual } from '../lib/petAppearance';
+import { resolvePetVisual } from '../lib/petAppearance';
 import type { Pet, PetAppearance } from '../types';
 
 interface BurstParticle {
@@ -55,50 +55,15 @@ export function useResolvedPetImageSrc(
     breed: breed ?? null,
     appearance: appearance ?? null
   });
-  const [resolvedUrl, setResolvedUrl] = useState<string>(visual.baseSrc);
-
-  useEffect(() => {
-    let cancelled = false;
-    if (visual.isDefaultNativeCoat) {
-      setResolvedUrl(visual.baseSrc);
-      return;
-    }
-    renderRecoloredFigurine(visual.baseAsset, visual.baseSrc, {
-      primaryColor: visual.primaryColor,
-      secondaryColor: visual.secondaryColor,
-      pattern: visual.pattern,
-      collarColor: visual.collarColor,
-      skipFurRecolor: visual.skipFurRecolor
-    })
-      .then((url) => {
-        if (!cancelled) setResolvedUrl(url);
-      })
-      .catch(() => {
-        if (!cancelled) setResolvedUrl(visual.baseSrc);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [
-    visual.baseAsset,
-    visual.baseSrc,
-    visual.primaryColor,
-    visual.secondaryColor,
-    visual.pattern,
-    visual.collarColor,
-    visual.isDefaultNativeCoat,
-    visual.skipFurRecolor
-  ]);
 
   return {
-    imgSrc: resolvedUrl || visual.baseSrc,
+    imgSrc: visual.baseSrc,
     baseAsset: visual.baseAsset,
     primaryColor: visual.primaryColor,
     secondaryColor: visual.secondaryColor,
     collarColor: visual.collarColor,
     breedLabel: visual.breedLabel,
-    isNativePreset: visual.skipFurRecolor
+    isNativePreset: true
   };
 }
 
@@ -357,3 +322,4 @@ export function PetCompanion3D({
     </div>
   );
 }
+
