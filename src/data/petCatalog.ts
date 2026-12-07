@@ -1065,9 +1065,9 @@ export function getBaseAssetPath(baseAsset: BaseAssetId): string {
     case 'samoyed':
       return '/assets/pets/dog-samoyed.webp';
     case 'corgi':
-      return '/assets/pets/dog-corgi.webp';
+      return '/assets/pets/dog-corgi-clean.webp';
     case 'dachshund':
-      return '/assets/pets/dog-dachshund-black-tan.webp';
+      return '/assets/pets/dog-dachshund-full.webp';
     case 'pomeranian':
       return '/assets/pets/dog-pomeranian-orange-sable.webp';
     case 'schnauzer':

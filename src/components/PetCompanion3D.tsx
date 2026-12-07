@@ -190,7 +190,7 @@ export function PetCompanion3D({
   }
 
   const figurineClass = `relative z-10 ${
-    compact ? 'h-14 w-14' : 'h-28 w-28 sm:h-32 sm:w-32'
+    compact ? 'h-12 w-12' : 'h-24 w-24 sm:h-28 sm:w-28'
   } object-contain select-none transition-transform duration-200 group-hover:scale-[1.04] ${
     bouncing ? 'pet-3d-jump' : allDone ? 'pet-3d-celebrate' : 'pet-3d-float'
   }`;
@@ -220,7 +220,7 @@ export function PetCompanion3D({
         <span
           className="pointer-events-none absolute inset-1 rounded-full blur-md opacity-70 transition group-hover:opacity-100"
           style={{
-            background: 'radial-gradient(circle, var(--brand-primary-soft) 0%, transparent 72%)'
+            background: 'radial-gradient(circle, rgba(239, 201, 145, 0.24) 0%, rgba(255, 247, 232, 0.10) 58%, transparent 76%)'
           }}
         />
         {renderFigurine()}
@@ -275,8 +275,8 @@ export function PetCompanion3D({
           className="pointer-events-none absolute inset-2 rounded-full transition-transform duration-300 group-hover:scale-110"
           style={{
             background: allDone
-              ? 'radial-gradient(circle, rgba(82, 120, 77, 0.22) 0%, var(--brand-primary-soft) 55%, transparent 75%)'
-              : 'radial-gradient(circle, var(--brand-primary-soft) 0%, rgba(216, 156, 74, 0.14) 55%, transparent 75%)'
+              ? 'radial-gradient(circle, rgba(223, 174, 95, 0.28) 0%, rgba(249, 229, 191, 0.20) 55%, transparent 76%)'
+              : 'radial-gradient(circle, rgba(239, 201, 145, 0.24) 0%, rgba(255, 247, 232, 0.12) 58%, transparent 76%)'
           }}
         />
 
