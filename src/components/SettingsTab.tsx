@@ -277,10 +277,10 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
       </div>
 
       {/* 2. VIP vs Free Entitlements Matrix */}
-      <div className="liquid-glass rounded-[26px] p-5">
+      <div className="liquid-glass rounded-[26px] p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
-            <h3 className="text-base font-extrabold flex items-center gap-2">
+            <h3 className="flex items-center gap-2 text-sm font-extrabold leading-snug sm:text-base">
               <Crown className="h-4 w-4 text-[var(--brand-primary)]" />
               一般功能 vs. VIP (PRO) 會員權限設定
             </h3>
@@ -305,7 +305,42 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
           </button>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-white/80 bg-white/65">
+        <div className="space-y-2.5 md:hidden">
+          {MATRIX_ROWS.map((row) => {
+            const unlocked = isVip || row.key === 'tz';
+            return (
+              <article key={row.key} className="rounded-2xl border border-white/80 bg-white/70 p-3.5 shadow-sm">
+                <div className="flex items-start justify-between gap-2">
+                  <h4 className="min-w-0 flex-1 text-sm font-extrabold leading-snug text-[var(--ink-primary)]">
+                    {row.feature}
+                  </h4>
+                  {unlocked ? (
+                    <span className="inline-flex min-h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[var(--status-ok-bg)] px-2.5 py-1 text-[10px] font-bold leading-none text-[var(--status-ok)]">
+                      <CheckCircle2 className="h-3 w-3" /> PRO 已解鎖
+                    </span>
+                  ) : (
+                    <span className="inline-flex min-h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[var(--bg-canvas)] px-2.5 py-1 text-[10px] font-bold leading-none text-[var(--ink-muted)]">
+                      <Lock className="h-3 w-3" /> 一般額度
+                    </span>
+                  )}
+                </div>
+
+                <div className="mt-3 space-y-2">
+                  <div className="flex items-start gap-2.5 rounded-xl bg-white/80 p-2.5">
+                    <span className="w-14 shrink-0 pt-0.5 text-[10px] font-bold text-[var(--ink-muted)]">一般版</span>
+                    <p className="min-w-0 flex-1 text-xs leading-relaxed text-[var(--ink-secondary)]">{row.free}</p>
+                  </div>
+                  <div className="flex items-start gap-2.5 rounded-xl bg-white/80 p-2.5">
+                    <span className="w-14 shrink-0 pt-0.5 text-[10px] font-bold text-[var(--brand-secondary)]">VIP / PRO</span>
+                    <p className="min-w-0 flex-1 text-xs font-semibold leading-relaxed text-[var(--ink-primary)]">{row.vip}</p>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="hidden overflow-hidden rounded-2xl border border-white/80 bg-white/65 md:block">
           <table className="w-full text-left text-xs">
             <thead className="bg-white/80 text-[var(--ink-secondary)]">
               <tr>
@@ -474,3 +509,4 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({
     </div>
   );
 };
+
