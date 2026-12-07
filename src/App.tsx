@@ -12,7 +12,7 @@ import {
   Crown,
   FileText,
   Lock,
-  Palette,
+  PawPrint,
   Pencil,
   Plus,
   RefreshCw,
@@ -1043,7 +1043,7 @@ export default function App() {
                     }}
                     className="flex items-center gap-1 rounded-2xl bg-white/85 px-3 py-1.5 text-xs font-bold text-[var(--brand-secondary)] border border-white hover:bg-white transition"
                   >
-                    <Palette className="h-3.5 w-3.5" /> 換品種 / 捏毛色
+                    <PawPrint className="h-3.5 w-3.5" /> 編輯品種與公仔
                   </button>
                   <button
                     type="button"
@@ -1186,7 +1186,7 @@ export default function App() {
                   }}
                   className="inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold text-[var(--brand-secondary)] border border-white shadow-sm hover:bg-white transition"
                 >
-                  <Palette className="h-3 w-3" /> 換品種・捏毛色・拍照配色
+                  <PawPrint className="h-3 w-3" /> 品種與公仔設定
                 </button>
               </div>
             </div>
@@ -1787,3 +1787,4 @@ export default function App() {
     </div>
   );
 }
+

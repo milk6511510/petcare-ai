@@ -159,7 +159,7 @@ export const PetAppearanceModal: React.FC<PetAppearanceModalProps> = ({
               {mode === 'create' ? '新增毛孩・選擇品種 3D 公仔' : `編輯 ${initialPet?.name} 品種與基本資料`}
             </h2>
             <p className="text-xs text-[var(--ink-secondary)]">
-              直接套用依真實品種外型訂製的 3D 公仔原圖，零改色失真
+              依品種外型套用專屬 3D 公仔原圖
             </p>
           </div>
         </div>
